@@ -1,0 +1,7 @@
+# XcodeGen で生成するので管理しない
+*.xcodeproj/
+# Xcode / macOS
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
