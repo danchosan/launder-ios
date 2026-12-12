@@ -10,17 +10,19 @@ struct GeoResult: Decodable, Identifiable, Sendable {
     let countryCode: String?
     let population: Int?
 
+    enum CodingKeys: String, CodingKey {
+        case id, name, latitude, longitude, admin1, population
+        case countryCode = "country_code"
+    }
+
     var place: Place { Place(name: name, latitude: latitude, longitude: longitude) }
     var subtitle: String { [admin1, countryCode == "JP" ? "日本" : countryCode].compactMap { $0 }.joined(separator: "・") }
 }
 
 /// Open-Meteo（無料・APIキー不要）から天気を取得する
 enum WeatherService {
-    private static var decoder: JSONDecoder {
-        let d = JSONDecoder()
-        d.keyDecodingStrategy = .convertFromSnakeCase
-        return d
-    }
+    // キー名は各型の CodingKeys で指定している（convertFromSnakeCase は使わない）
+    private static var decoder: JSONDecoder { JSONDecoder() }
 
     static func fetch(place: Place) async throws -> WeatherSnapshot {
         var c = URLComponents(string: "https://api.open-meteo.com/v1/forecast")!

@@ -41,9 +41,11 @@ final class WeatherViewModel: ObservableObject {
             SharedStore.snapshot = s
             WidgetCenter.shared.reloadAllTimelines()   // ウィジェットも更新
         } catch {
-            errorMessage = snapshot == nil
+            if error is CancellationError || (error as? URLError)?.code == .cancelled { return }
+            let base = snapshot == nil
                 ? "天気を取得できませんでした。電波の良い所で画面を下に引っ張って更新してください。"
                 : "更新できませんでした（前回のデータを表示中）"
+            errorMessage = base + "\n詳細: " + String(String(describing: error).prefix(160))
         }
     }
 

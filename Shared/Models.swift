@@ -66,6 +66,8 @@ struct WeatherSnapshot: Codable, Hashable, Sendable {
 }
 
 // MARK: - Open-Meteo のレスポンス
+// ※ JSONDecoder の convertFromSnakeCase は "temperature_2m" を "temperature2M" に変換してしまい
+//   読み取りに失敗するため、キー名は CodingKeys で明示する。
 
 struct ForecastResponse: Decodable {
     let current: Current
@@ -80,6 +82,16 @@ struct ForecastResponse: Decodable {
         let weatherCode: Int
         let windSpeed10m: Double
         let isDay: Int
+
+        enum CodingKeys: String, CodingKey {
+            case time
+            case temperature2m = "temperature_2m"
+            case relativeHumidity2m = "relative_humidity_2m"
+            case apparentTemperature = "apparent_temperature"
+            case weatherCode = "weather_code"
+            case windSpeed10m = "wind_speed_10m"
+            case isDay = "is_day"
+        }
     }
     struct Hourly: Decodable {
         let time: [String]
@@ -91,6 +103,18 @@ struct ForecastResponse: Decodable {
         let windSpeed10m: [Double?]
         let sunshineDuration: [Double?]
         let isDay: [Int?]
+
+        enum CodingKeys: String, CodingKey {
+            case time
+            case temperature2m = "temperature_2m"
+            case relativeHumidity2m = "relative_humidity_2m"
+            case precipitationProbability = "precipitation_probability"
+            case precipitation
+            case weatherCode = "weather_code"
+            case windSpeed10m = "wind_speed_10m"
+            case sunshineDuration = "sunshine_duration"
+            case isDay = "is_day"
+        }
     }
     struct Daily: Decodable {
         let time: [String]
@@ -99,6 +123,15 @@ struct ForecastResponse: Decodable {
         let temperature2mMin: [Double?]
         let precipitationProbabilityMax: [Double?]
         let uvIndexMax: [Double?]
+
+        enum CodingKeys: String, CodingKey {
+            case time
+            case weatherCode = "weather_code"
+            case temperature2mMax = "temperature_2m_max"
+            case temperature2mMin = "temperature_2m_min"
+            case precipitationProbabilityMax = "precipitation_probability_max"
+            case uvIndexMax = "uv_index_max"
+        }
     }
 }
 
