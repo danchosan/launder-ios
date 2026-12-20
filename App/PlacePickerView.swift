@@ -133,5 +133,5 @@ final class LocationFetcher: NSObject, CLLocationManagerDelegate {
 
 enum LocationError: LocalizedError {
     case denied
-    var errorDescription: String? { "位置情報が許可されていません。設定アプリ →「洗濯てんき」→ 位置情報 で許可してください" }
+    var errorDescription: String? { "位置情報が許可されていません。設定アプリ →「launder」→ 位置情報 で許可してください" }
 }

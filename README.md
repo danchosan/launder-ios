@@ -31,7 +31,7 @@
 
 ### 1. 準備（初回だけ）
 1. Mac の App Store から **Xcode** をインストールし、一度起動して追加コンポーネントを入れる
-2. このフォルダ `SentakuTenki-iOS` を Mac にコピー（AirDrop、iCloud Drive、USB メモリなど）
+2. このフォルダ `Launder-iOS` を Mac にコピー（AirDrop、iCloud Drive、USB メモリなど）
 3. ターミナルで **XcodeGen**（プロジェクトファイルを作るツール）を入れる
    Homebrew がなければ https://brew.sh の1行コマンドで先に入れてください。
    ```
@@ -40,25 +40,25 @@
 
 ### 2. プロジェクトを作る
 1. `project.yml` をテキストエディットで開き、
-   `BUNDLE_PREFIX: com.yourname.sentakutenki` の **yourname** を自分だけの英字（例: `taro1985`）に変える
+   `BUNDLE_PREFIX: com.yourname.launder` の **yourname** を自分だけの英字（例: `taro1985`）に変える
 2. ターミナルで：
    ```
-   cd （SentakuTenki-iOS フォルダのパス）
+   cd （Launder-iOS フォルダのパス）
    xcodegen
-   open SentakuTenki.xcodeproj
+   open Launder.xcodeproj
    ```
 
 ### 3. 署名の設定
 1. Xcode のメニュー「Xcode → Settings → Accounts」で「＋」から自分の Apple ID を追加
-2. 左側で青いプロジェクト「SentakuTenki」を選択 →「TARGETS」の
-   **SentakuTenki** と **SentakuWidget** のそれぞれで「Signing & Capabilities」→ **Team** に自分（Personal Team）を選ぶ
+2. 左側で青いプロジェクト「Launder」を選択 →「TARGETS」の
+   **Launder** と **LaunderWidget** のそれぞれで「Signing & Capabilities」→ **Team** に自分（Personal Team）を選ぶ
 
 ### 4. iPhone に入れる
 1. iPhone を USB ケーブルで Mac につなぎ、「このコンピュータを信頼」
 2. iPhone の「設定 → プライバシーとセキュリティ → **デベロッパモード**」をオン（再起動あり）
 3. Xcode 上部の実行先で自分の iPhone を選び、▶︎（⌘R）を押す
 4. 初回は iPhone の「設定 → 一般 → VPN とデバイス管理」で自分の Apple ID を「信頼」
-5. ホーム画面を長押し → 左上「＋」→「洗濯てんき」でウィジェットを追加
+5. ホーム画面を長押し → 左上「＋」→「launder」でウィジェットを追加
 
 ## 注意
 - **無料の Apple ID の場合、アプリは7日で開けなくなります。** そのときは iPhone をつないで Xcode で ▶︎ をもう一度押せば、データはそのままで7日延長されます（有料の Apple Developer Program なら1年）。
@@ -84,11 +84,11 @@
 ```
 project.yml              プロジェクト定義（XcodeGen）
 App/                     アプリ本体
-  SentakuTenkiApp.swift    起動・データ管理
+  LaunderApp.swift    起動・データ管理
   ContentView.swift        メイン画面
   PlacePickerView.swift    場所の選択・現在地
   Assets.xcassets          アイコン
-Widget/SentakuWidget.swift ウィジェット
+Widget/LaunderWidget.swift ウィジェット
 Shared/                  アプリとウィジェット共通
   Models.swift             データの形
   Laundry.swift            洗濯指数の計算

@@ -59,18 +59,18 @@ struct Provider: AppIntentTimelineProvider {
 // MARK: - ウィジェット本体
 
 @main
-struct SentakuWidgetBundle: WidgetBundle {
+struct LaunderWidgetBundle: WidgetBundle {
     var body: some Widget {
-        SentakuWidget()
+        LaunderWidget()
     }
 }
 
-struct SentakuWidget: Widget {
+struct LaunderWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: "SentakuWidget", intent: PlaceIntent.self, provider: Provider()) { entry in
+        AppIntentConfiguration(kind: "LaunderWidget", intent: PlaceIntent.self, provider: Provider()) { entry in
             WidgetView(entry: entry)
         }
-        .configurationDisplayName("洗濯てんき")
+        .configurationDisplayName("launder")
         .description("今日の天気・今の気温・洗濯指数を表示します。")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryCircular, .accessoryInline])
     }
@@ -233,13 +233,13 @@ struct InlineView: View {
 }
 
 #Preview(as: .systemSmall) {
-    SentakuWidget()
+    LaunderWidget()
 } timeline: {
     WeatherEntry.sample
 }
 
 #Preview(as: .systemMedium) {
-    SentakuWidget()
+    LaunderWidget()
 } timeline: {
     WeatherEntry.sample
 }

@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct SentakuTenkiApp: App {
+struct LaunderApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
